@@ -1,5 +1,7 @@
 // ps5/userland.mjs (adapted for PS5 Firmware 13.40)
 
+//ps5 offsets still needed
+
 import { version, logger } from "../utils.mjs";
 import { Offsets } from "./offsets.mjs"; // Ensure offsets for 13.40 are set here
 

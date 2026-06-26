@@ -3,7 +3,18 @@
 //ps5 offset implementation needed
 
 import { version, logger } from "../utils.mjs";
-import { Offsets } from "./offsets.mjs"; // Ensure offsets for 8.60+ are set here
+const Offsets = {  //ps5 offsets here.
+    current: {
+        wk_CSSFontFace_m_thread: 0x0n,
+        wk_CSSFontFace_m_clients: 0x0n,
+        wk_CSSFontFace_m_wrapper: 0x0n,
+        wk_CSSFontFace_m_featureSettings_m_buffer: 0x0n,
+        wk_CSSFontFace_m_featureSettings_m_size: 0,
+        wk_CSSFontFace_m_featureSettings_m_capacity: 0,
+        wk_CSSFontFace_m_status: 0,
+        wk_CSSFontFace_sizeof: 0x0n
+    }
+};
 
 const spray_count = 0x80;
 

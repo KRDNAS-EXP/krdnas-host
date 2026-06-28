@@ -4,11 +4,6 @@
  *
  * vtableOffsetFromBase: BigInt offset from the base address to the vtable pointer.
  * knownGoodVtable: BigInt absolute address of a known good vtable for this firmware.
- 
- * Offsets correspond to PS5 WebKit layout:
- * m_wrapper: Offset of m_wrapper pointer in the CSSFontFace object
- * m_clients: Offset of m_clients pointer in the CSSFontFace object
- * m_status: Offset of m_status byte controlling native loader status
  */
 const CONFIG = {
   vtableOffsetFromBase: 0x0n,           // <-- PLACEHOLDER: e.g., 0x123456n

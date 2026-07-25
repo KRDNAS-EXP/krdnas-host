@@ -8,7 +8,7 @@ function load_script(src, remote = true, transfer = []) {
   });
 }
 
-async function doJB() {
+async function doJb() {
   await load_script("src/misc.js");
 
   try {

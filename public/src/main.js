@@ -108,8 +108,30 @@ async function doJb() {
     if (fn.setuid.invoke(0) === -1) {
       jailbreak();
 
+      const kpatch_hashes = {
+        "600.bin":  "0926e4aad37d12795826c01c0341aac1e67daaa5d346d37a2f6179366a12eee0",
+        "620.bin":  "e239de491039a189983157be063b99270b6834bcfeb8fe62092168b9c8ab4360",
+        "650.bin":  "1083e8b16f1c3dbc26c94cd594a41e36642651fd400b19d7e57994fd37cba070",
+        "670.bin":  "589afd201592ccefab68e460297f625ee8826fdab7a982e32c3550643903e171",
+        "700.bin":  "b2793ae0c589b0746964693a5ab1795ff2516b5fcac6fa2e493814ce677b0cb7",
+        "750.bin":  "70bb383269face27d5203be7aa83d0d184fd7f94b31f2403328b8cb733cc5b41",
+        "800.bin":  "aa30be1ce005f10d6fdae3357e07c073bde4e0e1072514d324e1e6f71b660b2c",
+        "850.bin":  "889aeea9e4d4316ca1cbbb49066faac85e90c3b0fc5bbea2126c6eac57ca977c",
+        "900.bin":  "1645039fd48ec3f9b4fbbbb92daf7df5faf41e6bb8d815b4a8edb27f35fd9ae4",
+        "903.bin":  "779a980d04afc6dc89ff6b77af058636904b3559734f9efe3c1d46d20dc14a73",
+        "950.bin":  "d3d536b07cf9f07d91a18472255f71d83233d6b094628ced474477cd8b912608",
+        "1000.bin": "954ff624c9c92ab991c3e92a93fde1583da291dfd9674e245354c7efdcd07cf8",
+        "1050.bin": "fbf815d2d47a707cf788815ef11558fa6d8f718e628d508e8540417083c55e1f",
+        "1100.bin": "15497a2b748dafd49bfb89c51ed048d0c5ba3c5092c5254da46dd4443f80983b",
+        "1102.bin": "4634f7bcdaeea7a48307a6b0c2f0575dc131d4fcf15138c6678f18b4f19058fd",
+      };
       const kpatches_rsp = await fetch(`src/ps4/patches/${constants.KPATCH}`);
       const kpatches_buf = await kpatches_rsp.arrayBuffer();
+      const kpatch_hash_buf = await crypto.subtle.digest("SHA-256", kpatches_buf);
+      const kpatch_hash_hex = Array.from(new Uint8Array(kpatch_hash_buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      if (kpatch_hash_hex !== kpatch_hashes[constants.KPATCH]) {
+        throw new Error(`Kernel patch integrity check failed for ${constants.KPATCH}`);
+      }
       const kpatches_u8 = new Uint8Array(kpatches_buf);
 
       kernel_patches(kpatches_u8);

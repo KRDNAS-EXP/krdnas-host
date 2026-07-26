@@ -127,6 +127,9 @@ async function doJb() {
       };
       const kpatches_rsp = await fetch(`src/ps4/patches/${constants.KPATCH}`);
       const kpatches_buf = await kpatches_rsp.arrayBuffer();
+      if (!crypto?.subtle) {
+        throw new Error("crypto.subtle is unavailable — ensure the exploit is served over HTTPS");
+      }
       const kpatch_hash_buf = await crypto.subtle.digest("SHA-256", kpatches_buf);
       const kpatch_hash_hex = Array.from(new Uint8Array(kpatch_hash_buf)).map(b => b.toString(16).padStart(2, "0")).join("");
       if (kpatch_hash_hex !== kpatch_hashes[constants.KPATCH]) {

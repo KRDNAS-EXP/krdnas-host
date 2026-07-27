@@ -1,0 +1,60 @@
+name: Build and publish Docker image to GHCR
+
+on:
+  push:
+    branches:
+      - dockerize-ghcr
+  pull_request:
+    branches:
+      - dockerize-ghcr
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v2
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v2
+
+      - name: Compute lowercase image name
+        id: vars
+        run: |
+          # Ensure the image name (registry/owner/repo) is lowercase because container registries require lowercase names
+          image="ghcr.io/${GITHUB_REPOSITORY}"
+          image_lc=$(echo "$image" | tr '[:upper:]' '[:lower:]')
+          echo "image=$image_lc" >> $GITHUB_OUTPUT
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v2
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v4
+        with:
+          context: .
+          file: ./Dockerfile
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            ${{ steps.vars.outputs.image }}:latest
+            ${{ steps.vars.outputs.image }}:${{ github.sha }}
+          build-args: |
+            DEFAULT_HOST=host.ph
+
+      - name: Fallback note for GHCR PAT
+        if: failure() && github.event_name != 'pull_request'
+        run: |
+          echo "If pushing failed due to GITHUB_TOKEN restrictions, create a PAT with write:packages and set it as GHCR_PAT, then update the workflow to use secrets.GHCR_PAT for docker/login-action."

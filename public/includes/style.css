@@ -133,13 +133,92 @@ h3 {
   box-shadow: none;
 }
 
+/* Layout do container do Switch */
 .auto-jb-container {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+  font-family: sans-serif;
+  color: #9ca3af;
+  font-size: 0.95rem;
+}
+
+/* O container principal do Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 26px;
+}
+
+/* Esconde o checkbox padrão do HTML */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* O trilho do Switch */
+.slider {
+  position: absolute;
   cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #374151;
+  transition: .3s;
+}
+
+/* A bolinha do Switch */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .3s;
+}
+
+/* Quando o switch está ativado (Checked) */
+.switch input:checked + .slider {
+  background-color: #2563eb; /* Cor azul de fundo quando ativo */
+}
+
+.switch input:focus + .slider {
+  box-shadow: 0 0 1px #2563eb;
+}
+
+/* Move a bolinha para a direita quando ativado */
+.switch input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* Estilo arredondado */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* Rótulos nas laterais do Switch */
+.switch-label-left {
+  font-weight: bold;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.switch-label-right {
+  font-weight: 600;
+  color: #f3f4f6;
+  min-width: 160px; /* Garante que o texto com a contagem não desalinhe o switch */
+  text-align: left;
 }
 
 .custom-checkbox {

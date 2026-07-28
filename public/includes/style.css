@@ -1,299 +1,404 @@
 :root {
-  --bg-color: #0b0f19;
-  --card-bg: #131b2e;
-  --accent-color: #2563eb;
-  --accent-hover: #1d4ed8;
-  --success-color: #10b981;
-  --text-main: #f3f4f6;
-  --text-muted: #9ca3af;
-  --border-color: #1f293d;
-  --console-bg: #050811;
+  --bg-dark: #07090e;
+  --panel-bg: rgba(18, 24, 38, 0.75);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  --accent-cyan: #00f2fe;
+  --accent-blue: #4facfe;
+  --accent-glow: rgba(79, 172, 254, 0.35);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --terminal-bg: #030509;
+  --terminal-green: #10b981;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  background-color: var(--bg-color);
-  color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  margin: 0;
-  padding: 24px;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
+  align-items: center;
+  padding: 30px 20px;
+  overflow-x: hidden;
+  position: relative;
 }
 
-.container {
+/* Efeito de luz ambiente no fundo */
+.bg-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(79, 172, 254, 0.12) 0%, rgba(0, 0, 0, 0) 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.app-container {
   width: 100%;
-  max-width: 1000px;
+  max-width: 960px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 24px;
+  position: relative;
+  z-index: 1;
 }
 
 /* Header */
-.header {
-  text-align: center;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 16px;
+.app-header {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 20px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--accent-cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--accent-cyan);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 h1 {
-  font-size: 1.8rem;
-  margin: 0 0 8px 0;
+  font-size: 1.4rem;
+  font-weight: 700;
   letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-h3 {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  font-weight: 400;
-  margin: 0;
-  word-break: break-all;
+.ua-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
 }
 
-/* Controles & Configurações */
-.controls-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
+.badge-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  letter-spacing: 1px;
+}
+
+.badge-content {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  max-width: 400px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Painel de Controles */
+.control-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.segmented-control {
+  display: flex;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 4px;
   border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--panel-border);
 }
 
-/* Selector de Kernel estilizado */
-.kernel-selector {
-  display: flex;
-  gap: 12px;
+.segment-option input {
+  display: none;
 }
 
-.radio-card input[type="radio"] {
-  display: none; /* Esconde o radio nativo */
-}
-
-.radio-card .radio-btn {
+.segment-btn {
   display: inline-block;
-  padding: 8px 20px;
-  background: #1a233a;
-  border: 1px solid var(--border-color);
+  padding: 10px 24px;
   border-radius: 8px;
-  color: var(--text-muted);
+  font-size: 0.9rem;
   font-weight: 600;
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
 }
 
-.radio-card input[type="radio"]:checked + .radio-btn {
-  background: var(--accent-color);
-  color: #fff;
-  border-color: var(--accent-color);
-  box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+.segment-option input:checked + .segment-btn {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  color: #000;
+  box-shadow: 0 4px 15px var(--accent-glow);
 }
 
-/* Ações */
-.action-group {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
+.panel-divider {
+  width: 1px;
+  height: 50px;
+  background: var(--panel-border);
 }
 
-.primary-btn {
-  background: var(--accent-color);
-  color: #ffffff;
+/* Botão Jeilbrek e Switch */
+.action-section {
+  align-items: flex-end;
+}
+
+.glow-button {
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+  color: #040914;
   border: none;
-  border-radius: 8px;
-  padding: 12px 48px;
-  font-size: 1.1rem;
-  font-weight: bold;
+  padding: 14px 40px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   cursor: pointer;
-  transition: background 0.2s, transform 0.1s;
-  min-width: 200px;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px var(--accent-glow);
 }
 
-.primary-btn:hover {
-  background: var(--accent-hover);
+.glow-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 242, 254, 0.5);
 }
 
-.primary-btn:active {
-  transform: scale(0.98);
-}
-
-.primary-btn:disabled {
-  background: #1e293b;
-  color: #64748b;
+.glow-button:disabled {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  box-shadow: none;
   cursor: not-allowed;
   transform: none;
-  box-shadow: none;
 }
 
-/* Layout do container do Switch */
-.auto-jb-container {
+/* Switch Customizado */
+.switch-control {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 12px;
-  margin-top: 15px;
-  font-family: sans-serif;
-  color: #9ca3af;
-  font-size: 0.95rem;
 }
 
-/* O container principal do Switch */
-.switch {
+.toggle-switch {
   position: relative;
-  display: inline-block;
-  width: 50px;
-  height: 26px;
+  width: 44px;
+  height: 24px;
 }
 
-/* Esconde o checkbox padrão do HTML */
-.switch input {
+.toggle-switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-/* O trilho do Switch */
-.slider {
+.toggle-slider {
   position: absolute;
   cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #374151;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
   transition: .3s;
+  border: 1px solid var(--panel-border);
 }
 
-/* A bolinha do Switch */
-.slider:before {
+.toggle-slider:before {
   position: absolute;
   content: "";
-  height: 18px;
-  width: 18px;
-  left: 4px;
-  bottom: 4px;
-  background-color: white;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: var(--text-secondary);
+  border-radius: 50%;
   transition: .3s;
 }
 
-/* Quando o switch está ativado (Checked) */
-.switch input:checked + .slider {
-  background-color: #2563eb; /* Cor azul de fundo quando ativo */
+.toggle-switch input:checked + .toggle-slider {
+  background-color: rgba(0, 242, 254, 0.2);
+  border-color: var(--accent-cyan);
 }
 
-.switch input:focus + .slider {
-  box-shadow: 0 0 1px #2563eb;
+.toggle-switch input:checked + .toggle-slider:before {
+  transform: translateX(20px);
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
 }
 
-/* Move a bolinha para a direita quando ativado */
-.switch input:checked + .slider:before {
-  transform: translateX(24px);
+.switch-state {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
 }
 
-/* Estilo arredondado */
-.slider.round {
-  border-radius: 34px;
-}
-
-.slider.round:before {
-  border-radius: 50%;
-}
-
-/* Rótulos nas laterais do Switch */
-.switch-label-left {
-  font-weight: bold;
-  font-size: 0.8rem;
-  color: #6b7280;
-}
-
-.switch-label-right {
+.switch-title {
+  font-size: 0.85rem;
   font-weight: 600;
-  color: #f3f4f6;
-  min-width: 160px; /* Garante que o texto com a contagem não desalinhe o switch */
-  text-align: left;
+  color: var(--text-primary);
+  min-width: 160px;
 }
 
-.custom-checkbox {
-  accent-color: var(--accent-color);
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
-}
-
-/* Main Layout (Grid) */
-.main-layout {
+/* Main Dashboard (Gato + Terminal) */
+.dashboard-grid {
   display: grid;
   grid-template-columns: 240px 1fr;
-  gap: 20px;
+  gap: 24px;
 }
 
-.media-box {
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 12px;
+.card {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.avatar-card {
+  padding: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.media-box img {
+.avatar-wrapper {
+  position: relative;
   width: 100%;
-  height: auto;
-  border-radius: 8px;
-  object-fit: cover;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-/* Terminal Console */
-.console-box {
-  background: var(--console-bg);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+.avatar-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(3, 5, 9, 0.8));
+}
+
+/* Console Terminal */
+.console-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--terminal-bg);
+}
+
+.console-header {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.window-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.window-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.console-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.console-body {
+  padding: 20px;
+  flex: 1;
 }
 
 #console {
-  margin: 0;
-  color: var(--success-color);
-  font-family: "Courier New", Courier, monospace;
-  font-size: 0.9rem;
-  height: 250px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--terminal-green);
+  line-height: 1.6;
+  height: 200px;
   overflow-y: auto;
   white-space: pre-wrap;
-  word-wrap: break-word;
+  word-break: break-all;
 }
 
-/* Scrollbar estilizada */
 #console::-webkit-scrollbar {
   width: 6px;
 }
 
-#console::-webkit-scrollbar-track {
-  background: var(--console-bg);
-}
-
 #console::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
 }
 
-/* Layout responsivo para telas menores/menores resoluções */
-@media (max-width: 650px) {
-  .main-layout {
-    grid-template-columns: 1fr;
+/* Responsividade */
+@media (max-width: 768px) {
+  .control-panel {
+    flex-direction: column;
+    align-items: stretch;
   }
   
-  .media-box {
-    max-width: 200px;
-    margin: 0 auto;
+  .panel-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .action-section {
+    align-items: center;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
   }
 }

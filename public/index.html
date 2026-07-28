@@ -3,51 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CSSFontFace exploit</title>
+  <title>CSSFontFace Exploit Host</title>
   <link rel="stylesheet" href="includes/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-  <div class="container">
-    <header class="header">
-      <h1>CSSFontFace UAF Exploit</h1>
-      <h3 id="UA">Running on:</h3>
+  <div class="bg-glow"></div>
+
+  <div class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="status-dot"></span>
+        <h1>CSSFontFace Exploit</h1>
+      </div>
+      <div class="ua-badge">
+        <span class="badge-title">SYSTEM INFO</span>
+        <span id="UA" class="badge-content">Running on:</span>
+      </div>
     </header>
 
-    <div class="controls-card">
-      <form id="kernel-options" class="kernel-selector">
-        <label class="radio-card" for="netctrl-exploit">
-          <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
-          <span class="radio-btn">NetCtrl</span>
-        </label>
-        
-        <label class="radio-card" for="lapse-exploit">
-          <input type="radio" name="kernel" id="lapse-exploit" value="lapse">
-          <span class="radio-btn">Lapse</span>
-        </label>
-      </form>
+    <div class="control-panel">
+      <div class="panel-section">
+        <span class="section-label">KERNEL EXPLOIT CHAIN</span>
+        <form id="kernel-options" class="segmented-control">
+          <label class="segment-option" for="netctrl-exploit">
+            <input type="radio" name="kernel" id="netctrl-exploit" value="netctrl">
+            <span class="segment-btn">NetCtrl</span>
+          </label>
+          
+          <label class="segment-option" for="lapse-exploit">
+            <input type="radio" name="kernel" id="lapse-exploit" value="lapse">
+            <span class="segment-btn">Lapse</span>
+          </label>
+        </form>
+      </div>
 
-      <div class="action-group">
-        <button id="jeilbrek" class="primary-btn">Jeilbrek</button>
+      <div class="panel-divider"></div>
+
+      <div class="panel-section action-section">
+        <button id="jeilbrek" class="glow-button">
+          <span>JEILBREK</span>
+        </button>
         
-      <div class="auto-jb-container">
-        <span class="switch-label-left">OFF</span>
-        <label class="switch">
-        <input id="autoJbInput" type="checkbox">
-        <span class="slider round"></span>
-        </label>
-        <span id="autoJbLabel" class="switch-label-right">Auto Jailbreak</span>
+        <div class="switch-control">
+          <span class="switch-state">OFF</span>
+          <label class="toggle-switch">
+            <input id="autoJbInput" type="checkbox">
+            <span class="toggle-slider"></span>
+          </label>
+          <span id="autoJbLabel" class="switch-title">Auto Jailbreak</span>
         </div>
       </div>
     </div>
 
-    <main class="main-layout">
-      <div class="media-box">
-        <img src="includes/cat.jpg" alt="A cat staring at you">
+    <main class="dashboard-grid">
+      <div class="card avatar-card">
+        <div class="avatar-wrapper">
+          <img src="includes/cat.jpg" alt="Host Avatar">
+          <div class="avatar-overlay"></div>
+        </div>
       </div>
 
-      <div class="console-box">
-        <pre id="console">Ready. Awaiting execution...</pre>
+      <div class="card console-card">
+        <div class="console-header">
+          <div class="window-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <span class="console-title">TERMINAL OUTPUT</span>
+        </div>
+        <div class="console-body">
+          <pre id="console">Ready. Awaiting execution...</pre>
+        </div>
       </div>
     </main>
   </div>
